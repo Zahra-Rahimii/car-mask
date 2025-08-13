@@ -1,0 +1,105 @@
+<div class="container">
+  <h3>وارد کردن پلاک شخصی ایرانی</h3>
+
+  <div class="field-group">
+    <div class="field">
+      <label for="firstDigits">دو رقم اول</label>
+      <div class="p-inputgroup">
+        <span class="p-inputgroup-addon">
+          <i class="pi pi-car"></i>
+        </span>
+        <p-inputMask
+          id="firstDigits"
+          [(ngModel)]="firstDigits"
+          mask="99"
+          placeholder="۱۲"
+          (input)="validateInput($event, 'firstDigits')"
+          pTooltip="دو رقم اول پلاک"
+          tooltipPosition="top"
+          [autoClear]="false"
+          [style]="{'width': '100%', 'direction': 'rtl', 'text-align': 'right'}"
+        ></p-inputMask>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="letterSelect">حرف پلاک</label>
+      <p-select
+        id="letterSelect"
+        [(ngModel)]="selectedLetter"
+        [options]="plateType.letterOptions"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="انتخاب حرف"
+        [style]="{'width': '100%'}"
+      ></p-select>
+    </div>
+
+    <div class="field">
+      <label for="middleDigits">سه رقم وسط</label>
+      <div class="p-inputgroup">
+        <span class="p-inputgroup-addon">
+          <i class="pi pi-car"></i>
+        </span>
+        <p-inputMask
+          id="middleDigits"
+          [(ngModel)]="middleDigits"
+          mask="999"
+          placeholder="۳۴۵"
+          (input)="validateInput($event, 'middleDigits')"
+          pTooltip="سه رقم وسط پلاک"
+          tooltipPosition="top"
+          [autoClear]="false"
+          [style]="{'width': '100%', 'direction': 'rtl', 'text-align': 'right'}"
+        ></p-inputMask>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="cityCode">کد شهر</label>
+      <div class="p-inputgroup">
+        <span class="p-inputgroup-addon">
+          <i class="pi pi-car"></i>
+        </span>
+        <p-inputMask
+          id="cityCode"
+          [(ngModel)]="cityCode"
+          mask="99"
+          placeholder="۶۷"
+          (input)="validateInput($event, 'cityCode')"
+          pTooltip="دو رقم کد شهر"
+          tooltipPosition="top"
+          [autoClear]="false"
+          [style]="{'width': '100%', 'direction': 'rtl', 'text-align': 'right'}"
+        ></p-inputMask>
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <p-button
+      label="تأیید"
+      icon="pi pi-check"
+      (onClick)="onSubmit()"
+      [style]="{'width': '100%'}"
+    ></p-button>
+  </div>
+
+  @if (errorMessage()) {
+    <p-message
+      severity="error"
+      [text]="errorMessage() || ''"
+      styleClass="p-mb-3"
+      [@errorAnimation]="errorMessage() ? 'visible' : 'hidden'"
+    ></p-message>
+  }
+
+  @if (finalPlate()) {
+    <div class="plate-display" dir="ltr">
+      <span class="plate-part">{{ firstDigits() }}</span>
+      <span class="plate-part">{{ selectedLetter() }}</span>
+      <span class="plate-part">{{ middleDigits() }}</span>
+      <span class="plate-part">{{ cityCode() }}</span>
+    </div>
+  }
+</div>

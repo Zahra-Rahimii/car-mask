@@ -1,6 +1,16 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { AppComponent } from './app/app.component';
+import { provideAnimations } from '@angular/platform-browser/animations';
+import mat from '@primeuix/themes/lara';
+import { providePrimeNG } from 'primeng/config';
 
-bootstrapApplication(AppComponent, appConfig)
-  .catch((err) => console.error(err));
+import { TestprimengComponent } from './components/testprimeng/testprimeng.component';
+
+bootstrapApplication(TestprimengComponent, {
+  providers: [
+    provideAnimations(),
+    providePrimeNG({
+      theme: {
+          preset: mat
+      }
+  })] // برای انیمیشن‌های PrimeNG
+}).catch(err => console.error(err));
